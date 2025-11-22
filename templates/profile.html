@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АвтоДельта - Профиль</title>
+    <link rel="stylesheet" href="../static/styles/profile.css">
+</head>
+<body>
+
+    <!-- Общая фиксированная шапка -->
+    <header class="header">
+        <!-- Верхняя строка - контакты -->
+        <div class="header-top">
+            <div class="header-top-content">
+                <div class="contacts">
+                    <img class="header-icons" src="../static/icons/call.svg"/>
+                    <span>+7 (850) 589-48-43</span>
+                </div>
+                
+                <div class="user-auth">
+                    {% if user_logged_in %}
+                        
+                    {% else %}
+                        <a href="/login" style="color: rgb(0, 0, 0); text-decoration: none;"></a>
+                    {% endif %}
+                </div>
+                <div class="contacts" style="float: left;">
+                    <img class="header-icons" src="../static/icons/location_on.svg"/>
+                    <span>г. Кострома, ул. Евгения Ермакова, 3, корп.2</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Средняя строка - лого и иконки -->
+        <div class="header-middle">
+            <div class="header-middle-content">
+                <div class="logo"><img class="build" src="../static/icons/build.svg" alt="">АвтоДельта</div>
+                <div class="header-icons">
+                    <a href="/cart" class="cart-icon">
+                        <img src="../static/icons/shopping_cart.png" alt="Корзина">
+                    </a>
+                    {% if user_logged_in %}
+                        <a href="/profile" class="person-icon">
+                            <img src="../static/icons/person.png" alt="Профиль">
+                        </a>
+                       
+                    {% else %}
+                        <a href="/login" class="person-icon">
+                            <img src="../static/icons/person.png" alt="Войти">
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Нижняя строка - навигация -->
+        <nav class="header-bottom">
+            <div class="nav-links">
+                <a href="/">Главная</a>
+                <a href="/catalog">Каталог</a>
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- Главный баннер с картинкой как фон -->
+    <section class="hero">
+        <!-- Чистая картинка без текста и затемнения -->
+        <div class="container">
+        <!-- Левое окно пользователя -->
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="avatar" id="userAvatar">
+                    <div><img src="/static/icons/person-svg-profile.svg"></div>
+                </div>
+                <div class="user-info">
+                    <h2 id="userFullName">
+                        {% if user_data %}
+                            {{ user_data.name }} {{ user_data.surname }}
+                        {% else %}
+                            Имя Фамилия
+                        {% endif %}
+                    </h2>
+                    <div class="user-email" id="userEmail">
+                        {% if user_data and user_data.email %}
+                            {{ user_data.email }}
+                        {% else %}
+                            email@example.com
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <ul class="user-menu">
+                <li><a href="/profile" class="active">Личные данные</a></li>
+                <li><a href="/order">Мои заказы</a></li>
+                <li><a href="/logout">Выйти</a></li>
+            </ul>
+        </aside>
+
+        <!-- Основное(правое) окно пользователя -->
+        <main class="main-content">
+            <h1 class="section-title">Личные данные</h1>
+            <p class="data-description">Управляйте своей персональной информацией</p>
+            
+            <!-- Сообщения flash -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            <div class="personal-data">
+                <form method="POST" action="/profile">
+                    <div class="data-grid">
+                        <div class="data-item">
+                            <strong>Имя</strong>
+                            <input type="text" name="firstName" value="{{ user_data.name if user_data else '' }}" placeholder="Введите имя">
+                        </div>
+                        <div class="data-item">
+                            <strong>Фамилия</strong>
+                            <input type="text" name="lastName" value="{{ user_data.surname if user_data else '' }}" placeholder="Введите фамилию">
+                        </div>
+                        <div class="data-item">
+                            <strong>Телефон</strong>
+                            <input type="tel" name="phone" value="{{ user_data.telephone if user_data else '' }}" placeholder="+7 (XXX) XXX-XX-XX">
+                        </div>
+                        <div class="data-item">
+                            <strong>Электронная почта</strong>
+                            <input type="email" name="email" value="{{ user_data.email if user_data else '' }}" placeholder="email@example.com">
+                        </div>
+                        <div class="data-item full-width">
+                            <strong>Адрес</strong>
+                            <textarea name="address" placeholder="Введите ваш адрес">{{ user_data.address if user_data else '' }}</textarea>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-save">Сохранить изменения</button>
+                </form>
+            </div>
+        </main>
+
+    </div>
+    </section>
+
+      <!-- Футер -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>© "АвтоДельта", 2025</h3>
+                <p>Сайт не является публичной офертой</p>
+                <p>согласно положениям статьи 437 ГК РФ</p>
+            </div>
+            <div class="footer-section">
+                <h3>Предметы</h3>
+                <a href="/catalog">Каталог</a>
+                <a href="/suppliers">Поставщикам</a>  
+                <a href="/partners">Партнёрам</a>     
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <div class="footer-contacts">
+                    <img class="header-icons" src="../static/icons/call_footer.svg"/>
+                    <p>+7 (850) 589-48-43</p>
+                </div>
+                <div class="footer-contacts">
+                    <img class="header-icons" src="../static/icons/location_on_footer.svg"/>
+                    <p>г. Кострова, ул. Евгения Ермакова, 3, корп.2</p>
+                </div>
+                <div class="footer-contacts">
+                    <img class="header-icons" src="../static/icons/mark_as_unread_footer.svg"/>
+                    <p>info@auto-delta.com</p>
+                </div>
+                <div class="footer-contacts">
+                    <img class="header-icons" src="../static/icons/alarm_footer.svg"/>
+                    <p>Время работы: Понедельник-Пятница, 09:00 - 19:30</p>
+                </div>
+            </div>
+        </div>
+    </footer>        
+</body>
+</html>

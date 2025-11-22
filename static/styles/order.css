@@ -1,0 +1,658 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-top: 130px;
+}
+
+/* Общая фиксированная шапка */
+.header {
+    background: rgb(255, 255, 255);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+/* Верхняя строка - контакты */
+.header-top {
+    background: #c7c7c7;
+    padding: 8px 0;
+    border-bottom: 1px solid #d9d9d9;
+}
+
+.header-top-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    color: rgb(0, 0, 0);
+    font-size: 14px;
+}
+
+.contacts { 
+    float: right ;
+    position: relative;
+    display: flex;
+    gap: 20px;
+}
+
+
+
+/* Средняя строка - лого и иконки */
+.header-middle {
+    background-color: #f5f5f5;
+    padding: 12px 0;
+    border-bottom: 1px solid #ffffff;
+}
+
+.header-middle-content {
+    background-color: #f5f5f5;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #000000;
+    
+}
+.build {
+  width: 26px;
+  height: 26px;;
+  left: 0px;
+  top: 6px;
+  overflow: visible;
+  position: relative;
+  overflow: visible;
+  aspect-ratio: 1;
+}
+
+
+.header-icons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+/* Стили для иконки корзины */
+.cart-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.cart-icon:hover {
+    background: #dcdcdc;
+}
+
+.cart-icon img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* Стили для иконки пользователя */
+.person-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.person-icon:hover {
+    background: #dcdcdc;
+}
+
+.person-icon img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.user-info {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.logout-btn {
+    background: #ffffff;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* Нижняя строка - навигация */
+.header-bottom {
+    padding: 10px 0;
+    background: rgb(208, 208, 208);
+    position: absolute;
+    width: 100%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+
+}
+
+.nav-links {
+    max-width: 1200px;
+    margin-left: 3%;
+    display: flex;
+    float: left;
+    justify-content: center;
+    gap: 50px;
+    padding: 0 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #000000;
+    font-weight: bold;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.nav-links a:hover {
+    background-color: #d72f2f;
+    color: rgb(255, 255, 255);
+}
+
+.nav-links a.active {
+    background-color: #d72f2f;
+    color: rgb(255, 255, 255);
+}
+
+/* Главный баннер с фоном */
+.hero {
+    background-image: url(/static/images/профиль_мои_заказы.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 50px 10px;
+    position: relative;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+} 
+
+/* Основное окно с заказами */
+.main-content {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    min-height: 600px;
+}
+
+.section-title {
+    color: #000000;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+    border-bottom: 2px solid #ecf0f1;
+    padding-bottom: 10px;
+}
+
+/* Таблица заказов */
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.orders-table th {
+    background-color: #f8f9fa;
+    color: #000000;
+    font-weight: 600;
+    padding: 15px;
+    text-align: left;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.orders-table td {
+    padding: 15px;
+    border-bottom: 1px solid #efe9e9;
+    vertical-align: top;
+}
+
+.orders-table tr:hover {
+    background-color: #faf8f8;
+}
+
+.order-number {
+    color: #d72f2f;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.order-number:hover {
+    text-decoration: underline;
+}
+
+.order-items {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.order-items ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.order-items li {
+    margin-bottom: 4px;
+}
+
+.price {
+    font-weight: 600;
+    color: #000000;
+}
+
+.no-orders {
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+}
+
+.no-orders svg {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.sidebar {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    height: fit-content;
+}
+
+.user-profile {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #d72f2f;
+    margin-bottom: 15px;
+    background-color: #ecf0f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #d72f2f;
+    margin: 0 auto 15px;
+}
+
+
+.user-info h2 {
+    color: #000000;
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+}
+
+.user-email {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.user-menu {
+    list-style: none;
+}
+
+.user-menu li {
+    margin-bottom: 12px;
+}
+
+.user-menu a {
+    text-decoration: none;
+    color: #333;
+    display: block;
+    padding: 12px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.user-menu a:hover {
+    background-color: #f8f9fa;
+    border-left-color: #d72f2f;
+    color: #d72f2f;
+}
+
+.user-menu a.active {
+    background-color: #d72f2f;
+    color: white;
+    border-left-color: #f85a5a;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 70px;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 30px;
+}
+
+
+/* Окно пользователя с рамкой аватара */
+.sidebar {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    height: fit-content;
+}
+
+.user-profile {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #d72f2f;
+    margin-bottom: 15px;
+    background-color: #ecf0f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #d72f2f;
+    margin: 0 auto 15px;
+}
+
+
+.user-info h2 {
+    color: #000000;
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+}
+
+.user-email {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.user-menu {
+    list-style: none;
+}
+
+.user-menu li {
+    margin-bottom: 12px;
+}
+
+.user-menu a {
+    text-decoration: none;
+    color: #333;
+    display: block;
+    padding: 12px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.user-menu a:hover {
+    background-color: #f8f9fa;
+    border-left-color: #d72f2f;
+    color: #d72f2f;
+}
+
+.user-menu a.active {
+    background-color: #d72f2f;
+    color: white;
+    border-left-color: #f85a5a;
+}
+
+/* Основное внутреннее содержание*/
+.main-content {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    min-height: 600px;
+}
+
+.section-title {
+    color: #000000;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    border-bottom: 2px solid #ecf0f1;
+    padding-bottom: 10px;
+}
+
+.personal-data {
+    margin-bottom: 30px;
+}
+
+.data-description {
+    color: #666;
+    margin-bottom: 30px;
+    line-height: 1.5;
+    font-size: 1.1rem;
+}
+
+.data-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.data-item {
+    margin-bottom: 0;
+}
+
+.data-item.full-width {
+    grid-column: 1 / -1;
+}
+
+.data-item strong {
+    display: block;
+    color: #000000;
+    margin-bottom: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.data-item input, .data-item textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.data-item input:focus, .data-item textarea:focus {
+    outline: none;
+    border-color: #d72f2f;
+    box-shadow: 0 0 0 2px rgba(240, 60, 60, 0.2);
+}
+
+.data-item textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.btn-save {
+    background-color: #d72f2f;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 20px;
+}
+
+.btn-save:hover {
+    background-color: #b12323;
+}
+       
+
+        
+/* Футер */
+.footer {
+    background: #333232;
+    color: white;
+    padding: 40px 20px;
+    margin-top: auto;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.footer-contacts{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.footer-section h3 {
+    margin-bottom: 15px;
+    color: #d72f2f;
+    font-size: 18px;
+}
+
+.footer-section p, .footer-section a {
+    color: #bfbfbf;
+    margin-bottom: 8px;
+    text-decoration: none;
+    display: block;
+    line-height: 1.5;
+}
+/* Стили для счетчика корзины */
+.cart-icon {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #e74c3c;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* Стили для сообщений */
+.alert {
+    padding: 10px 15px;
+    margin: 15px 0;
+    border-radius: 5px;
+    border: 1px solid transparent;
+}
+
+.alert.success {
+    background: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+
+.alert.error {
+    background: #f8d7da;
+    color: #721c24;
+    border-color: #f5c6cb;
+}
+
+.alert.info {
+    background: #d1ecf1;
+    color: #0c5460;
+    border-color: #bee5eb;
+}
+
+/* Сообщение о пустой корзине */
+.empty-cart-message {
+    text-align: center;
+    padding: 50px 20px;
+    color: #7f8c8d;
+    font-size: 18px;
+}
+
+.continue-shopping {
+    background-color: #3498db;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    display: inline-block;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+.continue-shopping:hover {
+    background-color: #2980b9;
+}
+
+
+

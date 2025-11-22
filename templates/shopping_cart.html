@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина</title>
+    <link rel="stylesheet" href="../static/styles/shopping_cart.css">
+</head>
+<body>
+    <!-- Общая фиксированная шапка -->
+    <header class="header">
+        <!-- Верхняя строка - контакты -->
+        <div class="header-top">
+            <div class="header-top-content">
+                <div class="contacts">
+                    <img class="header-icons" src="../static/icons/call.svg"/>
+                    <span>+7 (850) 589-48-43</span>
+                </div>
+                
+                <div class="user-auth">
+                    {% if user_logged_in %}
+                       
+                    {% else %}
+                        <a href="/login" style="color: rgb(0, 0, 0); text-decoration: none;"></a>
+                    {% endif %}
+                </div>
+                <div class="contacts" style="float: left;">
+                    <img class="header-icons" src="../static/icons/location_on.svg"/>
+                    <span>г. Кострома, ул. Евгения Ермакова, 3, корп.2</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Средняя строка - лого и иконки -->
+        <div class="header-middle">
+            <div class="header-middle-content">
+                <div class="logo"><img class="build" src="../static/icons/build.svg" alt="">АвтоДельта</div>
+                <div class="header-icons">
+                    <a href="/cart" class="cart-icon">
+                        <img src="../static/icons/shopping_cart.png" alt="Корзина">
+                        {% if cart_count > 0 %}
+                        <span class="cart-count">{{ cart_count }}</span>
+                        {% endif %}
+                    </a>
+                    {% if user_logged_in %}
+                        <a href="/profile" class="person-icon">
+                            <img src="../static/icons/person.png" alt="Профиль">
+                        </a>
+                        
+                    {% else %}
+                        <a href="/login" class="person-icon">
+                            <img src="../static/icons/person.png" alt="Войти">
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Нижняя строка - навигация -->
+        <nav class="header-bottom">
+            <div class="nav-links">
+                <a href="/" >Главная</a>
+                <a href="/catalog">Каталог</a>
+            </div>
+        </nav>
+    </header>
+
+
+    <main class="container">
+        <h2 class="cart-title">Корзина покупок</h2>
+
+        <!-- Сообщения flash -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="cart-container">
+            {% if cart_items %}
+            <div class="cart-items">
+                {% for item in cart_items %}
+                <!-- Товар -->
+                <div class="cart-item">
+                    <img src="{{ item.image }}" alt="{{ item.name }}" class="item-image">
+                    <div class="item-details">
+                        <div class="item-name">{{ item.name }}</div>
+                       <div class="item-price">
+                            <span class="current-price">{{ item.price }} ₽</span>
+                            <span class="old-price">{{ item.old_price }} ₽</span>
+                        </div>
+                    </div>
+                    <form method="POST" action="/update_cart" class="quantity-controls">
+                        <input type="hidden" name="product_id" value="{{ item.id }}">
+                        <button type="submit" name="action" value="decrease" class="quantity-btn">-</button>
+                        <input type="number" name="quantity" value="{{ item.quantity }}" min="1" class="quantity-input" readonly>
+                        <button type="submit" name="action" value="increase" class="quantity-btn">+</button>
+                    </form>
+                    <form method="POST" action="/update_cart">
+                        <input type="hidden" name="product_id" value="{{ item.id }}">
+                        <input type="hidden" name="action" value="remove">
+                        <button type="submit" class="remove-btn">Удалить</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Товары ({{ cart_count }} шт.)</span>
+                    <span>{{ total }} ₽</span>
+                </div>
+                <div class="summary-row">
+                    <span>Доставка</span>
+                    <span>{{ delivery }} ₽</span>
+                </div>
+                <div class="summary-row">
+                    <span>Скидка</span>
+                    <span style="color: #27ae60;">-{{ discount }} ₽</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Итого к оплате:</span>
+                    <span>{{ final_total }} ₽</span>
+                </div>
+
+                <a href="/making_purchase" class="checkout-btn">Перейти к оформлению</a>
+            </div>
+            {% else %}
+            <div class="empty-cart-message">
+                <p>Ваша корзина пуста</p>
+                <a href="/catalog" class="continue-shopping">Перейти в каталог</a>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>© "АвтоДельта", 2025</h3>
+                <p>Сайт не является публичной офертой</p>
+                <p>согласно положениям статьи 437 ГК РФ</p>
+            </div>
+            <div class="footer-section">
+                <h3>Предметы</h3>
+                <a href="/catalog">Каталог</a>
+                <a href="/suppliers">Поставщикам</a> 
+                <a href="/partners">Партнёрам</a>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <div class="footer-contacts">
+                    <img class="header-icons" src="../static/icons/call_footer.svg"/>
+                    <p>+7 (850) 589-48-43</p>
+                </div>
+                <div class="footer-contacts">
+                    <img class="header-icons" src="../static/icons/location_on_footer.svg"/>
+                    <p>г. Кострова, ул. Евгения Ермакова, 3, корп.2</p>
+                </div>
+                <div class="footer-contacts">
+                    <img class="header-icons" src="../static/icons/mark_as_unread_footer.svg"/>
+                    <p>info@auto-delta.com</p>
+                </div>
+                <div class="footer-contacts">
+                    <img class="header-icons" src="../static/icons/alarm_footer.svg"/>
+                    <p>Время работы: Понедельник-Пятница, 09:00 - 19:30</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+        
+</body>
+</html>

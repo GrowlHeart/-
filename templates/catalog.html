@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог</title>
+    <link rel="stylesheet" href="../static/styles/catalog.css">
+</head>
+<body>
+    <!-- Общая фиксированная шапка -->
+    <header class="header">
+        <!-- Верхняя строка - контакты -->
+        <div class="header-top">
+            <div class="header-top-content">
+                <div class="contacts">
+                    <img class="header-icons" src="../static/icons/call.svg"/>
+                    <span>+7 (850) 589-48-43</span>
+                </div>
+                
+                <div class="user-auth">
+                    {% if user_logged_in %}
+                       
+                    {% else %}
+                        <a href="/login" style="color: rgb(0, 0, 0); text-decoration: none;"></a>
+                    {% endif %}
+                </div>
+                <div class="contacts" style="float: left;">
+                    <img class="header-icons" src="../static/icons/location_on.svg"/>
+                    <span>г. Кострома, ул. Евгения Ермакова, 3, корп.2</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Средняя строка - лого и иконки -->
+        <div class="header-middle">
+            <div class="header-middle-content">
+                <div class="logo"><img class="build" src="../static/icons/build.svg" alt="">АвтоДельта</div>
+                <div class="header-icons">
+                    <a href="/cart" class="cart-icon">
+                        <img src="../static/icons/shopping_cart.png" alt="Корзина">
+                        {% if user_logged_in and cart_count > 0 %}
+                        <span class="cart-count">{{ cart_count }}</span>
+                        {% endif %}
+                    </a>
+                    {% if user_logged_in %}
+                        <a href="/profile" class="person-icon">
+                            <img src="../static/icons/person.png" alt="Профиль">
+                        </a>
+                        
+                    {% else %}
+                        <a href="/login" class="person-icon">
+                            <img src="../static/icons/person.png" alt="Войти">
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Нижняя строка - навигация -->
+        <nav class="header-bottom">
+            <div class="nav-links">
+                <a href="/" >Главная</a>
+                <a href="/catalog" class="active">Каталог</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="catalog-container">
+            <!-- Боковая панель с фильтрами -->
+            <aside class="filters-sidebar">
+                <div class="filters-section">
+                    <h2 class="filters-title">Каталог</h2>
+                    
+                    <div class="filter-group">
+                        <div class="filter-group-title">Категория товаров</div>
+                        <ul class="filter-list">
+                            <li class="filter-item">Все товары</li>
+                            <li class="filter-item">Фильтры</li>
+                            <li class="filter-item">Амортизаторы</li>
+                            <li class="filter-item">Тормозная система</li>
+                            <li class="filter-item">Двигатель</li>
+                            <li class="filter-item">Рулевое управление</li>
+                            <li class="filter-item">Подвеска</li>
+                            <li class="filter-item">Шины</li>
+                            <li class="filter-item">Диски</li>
+                            <li class="filter-item">Моторные масла</li>
+                            <li class="filter-item">Аксессуары</li>
+                            <li class="filter-item">Автохимия</li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Основной контент -->
+            <main class="main-content">
+                <!-- Баннер -->
+                <section class="hero-section">
+                    <h1 class="hero-title">Создано для скорости. Цена рассчитана на вас.</h1>
+                    <p class="hero-subtitle">
+                        Покупайте тысячи запчастей и аксессуаров для вашего автомобиля со спокойной душой 
+                        у единственного надежного поставщика.
+                    </p>
+                </section>
+
+                <!-- Сообщения flash -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert {{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <!-- В сетке товаров заменить на: -->
+                <div class="products-grid">
+                    {% for product in products %}
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="{{ product.image }}" alt="{{ product.name }}">
+                        </div>
+                        <div class="stock-status {{ 'in-stock' if product.stock else 'out-of-stock' }}">
+                            {{ 'В наличии' if product.stock else 'Нет в наличии' }}
+                        </div>
+                        <div class="product-name">{{ product.name }}</div>
+                        <div class="product-prices">
+                            <span class="current-price">{{ product.price }} ₽</span>
+                            <span class="old-price">{{ product.old_price }} ₽</span>
+                        </div>
+                        {% if product.stock %}
+                            <form method="POST" action="/add_to_cart/{{ product.id }}">
+                                <button type="submit" class="add-to-cart">В корзину</button>
+                            </form>
+                        {% else %}
+                            <button class="add-to-cart" disabled>Нет в наличии</button>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </main>
+        </div>
+    </section>
+    
+      <!-- Футер -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>© "АвтоДельта", 2025</h3>
+                <p>Сайт не является публичной офертой</p>
+                <p>согласно положениям статьи 437 ГК РФ</p>
+            </div>
+            <div class="footer-section">
+                <h3>Предметы</h3>
+                <a href="/catalog">Каталог</a>
+                <a href="/suppliers">Поставщикам</a>  
+                <a href="/partners">Партнёрам</a>     
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <div class="footer-contacts">
+                    <img class="header-icons" src="../static/icons/call_footer.svg"/>
+                    <p>+7 (850) 589-48-43</p>
+                </div>
+                <div class="footer-contacts">
+                    <img class="header-icons" src="../static/icons/location_on_footer.svg"/>
+                    <p>г. Кострова, ул. Евгения Ермакова, 3, корп.2</p>
+                </div>
+                <div class="footer-contacts">
+                    <img class="header-icons" src="../static/icons/mark_as_unread_footer.svg"/>
+                    <p>info@auto-delta.com</p>
+                </div>
+                <div class="footer-contacts">
+                    <img class="header-icons" src="../static/icons/alarm_footer.svg"/>
+                    <p>Время работы: Понедельник-Пятница, 09:00 - 19:30</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
